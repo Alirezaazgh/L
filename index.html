@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>یه سوال ساده ☕🌧️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(#e0eafc, #cfdef3);
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #4caf50;
+      color: white;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>یه فنجان قهوه و پیاده‌روی تو بارون؟ ☕🌧️</h2>
+
+    <button id="yes" onclick="alert('بریم 🤝')">
+      آره
+    </button>
+
+    <button id="no">
+      نه
+    </button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    let escapeCount = 0;
+    const maxEscape = 4;
+
+    function moveButton() {
+      escapeCount++;
+
+      if (escapeCount >= maxEscape) {
+        noBtn.style.display = "none";
+        alert("Error 404 : not found 💔");
+        return;
+      }
+
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // مخصوص موبایل
+    noBtn.addEventListener("touchstart", moveButton);
+
+    // دسکتاپ
+    noBtn.addEventListener("mouseover", moveButton);
+  </script>
+
+</body>
+</html>
